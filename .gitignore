@@ -1,0 +1,7 @@
+## .NET ##
+**/bin/
+**/obj/
+*.dll
+*.exe
+*.pdb
+*.db

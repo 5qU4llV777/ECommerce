@@ -1,0 +1,94 @@
+
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: ecommerce-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - ecommerce-network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "check_port_connectivity"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  catalogservice:
+    container_name: ecommerce-catalogservice
+    build:
+      context: ./src/CatalogService
+      dockerfile: Dockerfile
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - RabbitMQ__HostName=rabbitmq
+      - RabbitMQ__UserName=guest
+      - RabbitMQ__Password=guest
+    depends_on:
+      rabbitmq:
+        condition: service_healthy  # ⬅️ AGUARDAR RABBITMQ FICAR SAUDÁVEL
+    volumes:
+      - catalog_data:/app/data
+    networks:
+      - ecommerce-network
+    restart: unless-stopped
+
+  saleservice:
+    container_name: ecommerce-saleservice
+    build:
+      context: ./src/SalesService
+      dockerfile: Dockerfile
+    ports:
+      - "5001:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - RabbitMQ__HostName=rabbitmq
+      - RabbitMQ__UserName=guest
+      - RabbitMQ__Password=guest
+      - CatalogService__BaseUrl=http://catalogservice:8080
+    depends_on:
+      rabbitmq:
+        condition: service_healthy  # ⬅️ AGUARDAR RABBITMQ FICAR SAUDÁVEL
+      catalogservice:
+        condition: service_started
+    volumes:
+      - sales_data:/app/data
+    networks:
+      - ecommerce-network
+    restart: unless-stopped
+
+  apigateway:
+    container_name: ecommerce-apigateway
+    build:
+      context: ./ApiGateway
+      dockerfile: Dockerfile
+    ports:
+      - "5002:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    depends_on:
+      catalogservice:
+        condition: service_started
+      saleservice:
+        condition: service_started
+    networks:
+      - ecommerce-network
+    restart: unless-stopped
+
+volumes:
+  rabbitmq_data:
+  catalog_data:
+  sales_data:
+
+networks:
+  ecommerce-network:
+    driver: bridge
