@@ -137,6 +137,7 @@ Preencha: id = 1
 
 Clique: "Execute"
 
-
+![produto cadastrado](./Assets/images/produtocadastrado.png)
+![produto buscado por id](./Assets/images/produtoporid.png)
 
    
