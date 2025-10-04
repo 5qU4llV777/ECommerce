@@ -37,4 +37,4 @@ Logs em tempo real
 
 ``docker-compose logs -f``
 
-![Docker rodando](./assets/images/docker%20running.png)
+![Docker rodando](./Assets/images/docker%20running.png)
