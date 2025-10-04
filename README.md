@@ -140,4 +140,51 @@ Clique: "Execute"
 ![produto cadastrado](./Assets/images/produtocadastrado.png)
 ![produto buscado por id](./Assets/images/produtoporid.png)
 
+________________________________________________________________________
+## 💰 TESTES NO SALESSERVICE SWAGGER <<<parei aqui 
+1. Health Check (Público)
+Endpoint: GET /health
+
+URL: http://localhost:5001/swagger
+
+Teste: "Try it out" → "Execute"
+
+2. Criar Pedido (Autenticado)
+Endpoint: POST /api/orders
+
+Configure autenticação no SalesService Swagger
+
+Clique: "Try it out"
+
+Cole o JSON:
+
+json
+{
+  "customerName": "Maria Santos",
+  "items": [
+    {
+      "productId": "1",
+      "quantity": 1,
+      "unitPrice": 8999.99
+    }
+  ]
+}
+Clique: "Execute"
+
+Resultado Esperado: Status 201 com dados do pedido
+
+3. Consultar Pedido por ID
+Endpoint: GET /api/orders/{id}
+
+Preencha: id = 1
+
+Execute: Para ver o pedido criado
+
+4. Listar Todos os Pedidos (Admin)
+Endpoint: GET /api/orders
+
+Execute: Retorna lista de todos os pedidos
+
+
+
    
