@@ -72,3 +72,6 @@ No CatalogService Swagger (http://localhost:5000/swagger/index.html):
 4. Clique em "Execute"
 
 5. Copie o token da resposta
+
+![Swagger CatalogService token](./Assets/images/swaggercatalog.png)
+   
