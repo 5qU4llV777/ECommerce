@@ -74,4 +74,15 @@ No CatalogService Swagger (http://localhost:5000/swagger/index.html):
 5. Copie o token da resposta
 
 ![Swagger CatalogService token](./Assets/images/swaggercatalog.png)
+
+Passo 2: Configurar Autenticação
+
+Ícone de Cadeado:  Na parte superior do lado direito
+
+
+Digite: Bearer seu_token_jwt
+
+Clique em "Authorize"
+
+
    
