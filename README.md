@@ -84,5 +84,7 @@ Digite: Bearer seu_token_jwt
 
 Clique em "Authorize"
 
+![Jwttoken Authorize](./Assets/images/jwttoken.png)
+
 
    
