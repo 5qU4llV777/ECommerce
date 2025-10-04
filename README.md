@@ -19,4 +19,20 @@ Docker & Docker Compose
 
 .NET 9 SDK (opcional para desenvolvimento)
 
-curl ou Postman para testes
+curl ou Postman para testes ou Swagger
+____________________________________________________________________
+## 🐳 Inicialização com Docker Compose
+
+1. Execute o Docker Compose
+   
+Subir todos os serviços
+
+``docker-compose up --build``
+
+Verificar status dos containers
+
+``docker-compose ps``
+
+Logs em tempo real
+
+``docker-compose logs -f``
