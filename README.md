@@ -38,3 +38,17 @@ Logs em tempo real
 ``docker-compose logs -f``
 
 ![Docker rodando](./Assets/images/docker%20running.png)
+______________________________________________________________________
+## 📚 Documentação Completa - Testes via Swagger UI
+
+🚀 Acesso aos Swaggers
+
+🔗 URLs dos Serviços:
+
+| Serviço | URL Swagger | Porta Direct |
+|---------|-------------|--------------|
+| CatalogService | http://localhost:5000/swagger | 5000 |
+| SalesService | http://localhost:5001/swagger | 5001 |
+| API Gateway | http://localhost:5002/swagger | 5002 |
+| RabbitMQ | http://localhost:15672 | 15672 |
+
