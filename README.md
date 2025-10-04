@@ -36,3 +36,5 @@ Verificar status dos containers
 Logs em tempo real
 
 ``docker-compose logs -f``
+
+![Docker rodando](./assets/images/docker%20running.png)
