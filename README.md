@@ -52,3 +52,23 @@ ______________________________________________________________________
 | API Gateway | http://localhost:5002/swagger/index.html | 5002 |
 | RabbitMQ | http://localhost:15672 | 15672 |
 
+
+## 🔐 CONFIGURAÇÃO DE AUTENTICAÇÃO NO SWAGGER
+Passo 1: Obter Token JWT
+No CatalogService Swagger (http://localhost:5000/swagger/index.html):
+
+1. Expanda o endpoint: POST /api/Auth/login
+
+2. Clique em "Try it out"
+
+3. Cole o JSON:
+
+```json
+{
+  "email": "admin@catalog.com",
+  "password": "Admin123!"
+}
+```
+4. Clique em "Execute"
+
+5. Copie o token da resposta
