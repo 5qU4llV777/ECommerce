@@ -47,8 +47,8 @@ ______________________________________________________________________
 
 | Serviço | URL Swagger | Porta Direct |
 |---------|-------------|--------------|
-| CatalogService | http://localhost:5000/swagger | 5000 |
-| SalesService | http://localhost:5001/swagger | 5001 |
-| API Gateway | http://localhost:5002/swagger | 5002 |
+| CatalogService | http://localhost:5000/swagger/index.html | 5000 |
+| SalesService | http://localhost:5001/swagger/index.html | 5001 |
+| API Gateway | http://localhost:5002/swagger/index.html | 5002 |
 | RabbitMQ | http://localhost:15672 | 15672 |
 
