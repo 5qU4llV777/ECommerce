@@ -85,6 +85,58 @@ Digite: Bearer seu_token_jwt
 Clique em "Authorize"
 
 ![Jwttoken Authorize](./Assets/images/jwttoken.png)
+___________________________________________________________________________
+## 🛍️ TESTES NO CATALOGSERVICE SWAGGER
+
+1. Health Check (Público)
+   
+```Endpoint: GET /health```
+
+Clique: "Try it out" → "Execute"
+
+Resultado Esperado: Status 200
+
+2. Listar Produtos (Público)
+   
+```Endpoint: GET /api/Catalog/products```
+
+Clique: "Try it out" → "Execute"
+
+Verifique: Lista de produtos retornada
+
+3. Criar Produto (Autenticado)
+   
+```Endpoint: POST /api/Catalog```
+
+Configure autenticação primeiro (Passo 2 acima)
+
+Clique: "Try it out"
+
+Cole o JSON:
+
+```json
+{
+  "id": 0,
+  "name": "iPhone 15 Pro",
+  "description": "Smartphone Apple 128GB",
+  "price": 8999.99,
+  "stock": 100
+}
+```
+Clique: "Execute"
+
+Resultado Esperado: Status 201 Created
+
+4. Buscar Produto por ID
+   
+```Endpoint: GET /api/Catalog/{id}```
+
+Clique: "Try it out"
+
+Preencha: id = 1
+
+Clique: "Execute"
+
 
 
    
