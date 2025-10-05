@@ -141,7 +141,7 @@ Clique: "Execute"
 ![produto buscado por id](./Assets/images/produtoporid.png)
 
 ________________________________________________________________________
-## 💰 TESTES NO SALESSERVICE SWAGGER <<<parei aqui 
+## 💰 TESTES NO SALESSERVICE SWAGGER 
 1. Health Check (Público)
    
 ```Endpoint: GET /health```
