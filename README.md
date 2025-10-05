@@ -162,10 +162,13 @@ Cole o JSON:
 
 ```json
 {
+  "customerId": "0",
   "customerName": "Maria Santos",
+  "customerEmail": "user@example.com",
   "items": [
     {
       "productId": "1",
+      "productName": "iPhone 15 Pro",
       "quantity": 1,
       "unitPrice": 8999.99
     }
