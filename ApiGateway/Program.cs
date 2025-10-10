@@ -241,13 +241,14 @@ app.MapGet("/swagger-links", () =>
     return Results.Text(html, "text/html");
 });
 
-// ✅ ✅ ✅ DOCUMENTAÇÃO INTERATIVA COMPLETA (NOVA)
-app.MapGet("/docs", () => 
+// ✅ ✅ ✅ DOCUMENTAÇÃO INTERATIVA COMPLETA (CORRIGIDA - UTF-8)
+app.MapGet("/docs", () =>
 {
     var html = @"
     <!DOCTYPE html>
     <html>
     <head>
+        <meta charset='UTF-8'>
         <title>📚 E-commerce - Documentação Completa</title>
         <style>
             body { font-family: Arial, sans-serif; margin: 40px; }
@@ -270,11 +271,13 @@ app.MapGet("/docs", () =>
                 if (method === 'GET') {
                     window.open(url, '_blank');
                 } else {
-                    // Para POST, abrir em nova aba com instruções
                     const newWindow = window.open('', '_blank');
                     newWindow.document.write(`
                         <html>
-                            <head><title>Teste: ${method} ${path}</title></head>
+                            <head>
+                                <meta charset='UTF-8'>
+                                <title>Teste: ${method} ${path}</title>
+                            </head>
                             <body style='font-family: Arial; margin: 20px;'>
                                 <h2>🔧 Teste: ${method} ${path}</h2>
                                 <p><strong>URL:</strong> ${url}</p>
@@ -454,8 +457,8 @@ curl -X ${method} '${url}' \\
         </div>
     </body>
     </html>";
-    
-    return Results.Text(html, "text/html");
+
+    return Results.Text(html, "text/html; charset=utf-8");
 });
 
 // ✅ PÁGINA INICIAL COM LINKS
