@@ -194,5 +194,10 @@ Execute: Para ver o pedido criado
 Execute: Retorna lista de todos os pedidos
 
 
+[![Assistir Vídeo - E-Commerce Microservices](https://img.youtube.com/vi/OpJxDIWcKAg/0.jpg)](https://www.youtube.com/watch?v=OpJxDIWcKAg)
+
+*Clique na imagem para assistir ao vídeo*
+
+
 
    
