@@ -368,9 +368,9 @@ curl -X ${method} '${url}' \\
             
             <div class='endpoint'>
                 <span class='method post'>POST</span>
-                <strong>/api/sales/orders</strong>
+                <strong>/api/Orders</strong>
                 <span class='auth-badge'>Auth</span>
-                <button class='test-btn' onclick='testEndpoint(""POST"", ""/api/sales/orders"")'>Testar</button>
+                <button class='test-btn' onclick='testEndpoint(""POST"", ""/api/Orders"")'>Testar</button>
                 <div class='description'>Criar novo pedido (Requer autenticação)</div>
                 <div class='json-example'>
                     {<br>
@@ -389,17 +389,17 @@ curl -X ${method} '${url}' \\
             
             <div class='endpoint'>
                 <span class='method get'>GET</span>
-                <strong>/api/sales/orders/{id}</strong>
+                <strong>/api/Orders/{id}</strong>
                 <span class='auth-badge'>Auth</span>
-                <button class='test-btn' onclick='testEndpoint(""GET"", ""/api/sales/orders/1"")'>Testar</button>
+                <button class='test-btn' onclick='testEndpoint(""GET"", ""/api/Orders/1"")'>Testar</button>
                 <div class='description'>Buscar pedido por ID</div>
             </div>
             
             <div class='endpoint'>
                 <span class='method get'>GET</span>
-                <strong>/api/sales/orders</strong>
+                <strong>/api/Orders</strong>
                 <span class='auth-badge'>Auth</span>
-                <button class='test-btn' onclick='testEndpoint(""GET"", ""/api/sales/orders"")'>Testar</button>
+                <button class='test-btn' onclick='testEndpoint(""GET"", ""/api/Orders"")'>Testar</button>
                 <div class='description'>Listar todos os pedidos (Admin)</div>
             </div>
         </div>
@@ -505,7 +505,7 @@ app.MapGet("/", () =>
                 </li>
                 <li><strong>Sales Service:</strong> 
                     <a href='http://localhost:5001/swagger' target='_blank'>Swagger:5001</a> | 
-                    <a href='/api/sales/orders'>Via Gateway</a>
+                    <a href='/api/Orders'>Via Gateway</a>
                 </li>
                 <li><strong>API Gateway:</strong> 
                     <a href='/swagger' target='_blank'>Swagger Local</a>
@@ -531,7 +531,7 @@ app.MapGet("/", () =>
                 <strong>POST</strong> <code>/api/catalog</code> - Criar produto (Auth)
             </div>
             <div class='endpoint'>
-                <strong>POST</strong> <code>/api/sales/orders</code> - Criar pedido (Auth)
+                <strong>POST</strong> <code>/api/Orders</code> - Criar pedido (Auth)
             </div>
         </div>
         
